@@ -1,0 +1,29 @@
+﻿@model List<FInalasp.Models.student>
+@{
+    ViewData["Title"] = "Student";
+}
+<h1>Students</h1>
+<p>
+<a asp-controller="Student" asp-action="Create" class="btn btn-primary">Create</a>
+<a asp-controller="Student" asp-action="getall" class="btn btn-primary">View All</a>
+</p>
+<table class= "table table-bordered">
+    <thead>
+        <tr>
+            <td>ID</td>
+            <td>Name</td>
+            <td>Department</td>
+        </tr>
+        @foreach(var b in Model)
+        {
+            <tr>
+                <td>@b.Id</td>
+                <td>@b.Name</td>
+                <td>@b.Department</td>
+                <td>
+                   <a asp-action="edit" asp-route-id="@b.Id" class="btn btn-sm btn-warning">Edit</a>
+                   <a asp-action="delete" asp-route-id="@b.Id" class="btn btn-sm btn-danger">Delete</a>  </td>
+            </tr>
+        }
+    </thead>
+</table>

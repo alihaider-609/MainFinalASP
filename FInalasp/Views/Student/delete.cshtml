@@ -1,0 +1,22 @@
+﻿@model FInalasp.Models.student
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+<div>
+<h4>Are u sure u want to delete</h4>
+<dl class="row">
+    <dt class="row-cols-2">ID</dt>
+    <dd class="row-cols-2">@Model.Id</dd>
+    <dt class="row-cols-2">Name</dt>
+    <dd class="row-cols-2">Name</dd>
+    <dt class="row-cols-2">Department</dt>
+    <dd class="row-cols-2">Department</dd>
+</dl>
+<form asp-action="delete" method="post">
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="getall" class="btn btn-secondary">No</a>
+</form>
+</div>

@@ -1,0 +1,27 @@
+﻿@model FInalasp.Models.student
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<form asp-action="edit" method="post">
+    <div class="form-group">
+    <input type="hidden" asp-for="Id" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class=" form-control/>
+<span asp-validation-for="Name" class"text-danger" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Department"></label>
+        <input asp-for="Department" class=" form-control  />
+        <span asp-validation-for="Name" class"text-danger" />
+    </div>
+    <button type= "submit" class="btn btn-primary mt-2">Save</button>
+    <a asp-controller="Student" asp-action="getall" class="btn btn-primary mt-2" >Back to list</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
